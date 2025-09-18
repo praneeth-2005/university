@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>University Event Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">TechFest 2025</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Banner -->
+  <section id="home" class="banner">
+    <h1>Welcome to University Tech Fest 2025</h1>
+    <p>Join us for innovation, creativity, and fun!</p>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="gallery">
+    <h2>Event Highlights</h2>
+    <div class="gallery-grid">
+      <img src="event1.jpg" alt="Event 1">
+      <img src="event2.jpg" alt="Event 2">
+      <img src="event3.jpg" alt="Event 3">
+      <img src="event4.jpg" alt="Event 4">
+    </div>
+  </section>
+
+  <!-- Registration Form -->
+   <center>
+  <section id="register" class="form-section">
+    <h2>Register for the Event</h2>
+    <form id="regForm" method="post" action="/serverlogic">
+      <fieldset>
+        <legend>Personal Info</legend>
+        <label>Name: <input type="text" name="name" required></label>
+        <label>Email: <input type="email" name="email" required></label>
+        <label>Phone: <input type="tel" name="phone" pattern="[0-9]{10}" required></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Event Preferences</legend>
+        <label><input type="radio" name="event" value="Hackathon" required> Hackathon</label>
+        <label><input type="radio" name="event" value="Robotics"> Robotics</label>
+        <label><input type="radio" name="event" value="AI Workshop"> AI Workshop</label>
+
+        <br>
+        <label><input type="checkbox" name="prefs" value="Food"> Food</label>
+        <label><input type="checkbox" name="prefs" value="Workshops"> Workshops</label>
+        <label><input type="checkbox" name="prefs" value="Games"> Games</label>
+        <label><input type="checkbox" name="prefs" value="Networking"> Networking</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Other Details</legend>
+        <label>Upload Photo: <input type="file" name="photo" accept="image/*"></label>
+        <label>Department:
+          <select name="dept" required>
+            <option value="">--Select--</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+          </select>
+        </label>
+        <label>Comments:
+          <textarea name="comments" rows="3"></textarea>
+        </label>
+      </fieldset>
+
+      <progress id="progressBar" value="0" max="100"></progress><br>
+      <input type="submit" value="Submit">
+      <input type="reset" value="Reset">
+    </form>
+  </section>
+  </center>
+
+  <!-- Tools -->
+  <section id="tools" class="tools">
+    <h2>Utilities</h2>
+    <div class="tool">
+      <h3>BMI Calculator</h3>
+      <label>Height (m): <input type="number" id="height" step="0.01"></label>
+      <label>Weight (kg): <input type="number" id="weight" step="0.1"></label>
+      <button onclick="calcBMI()">Calculate BMI</button>
+      <p id="bmiResult"></p>
+    </div>
+
+    <div class="tool">
+      <h3>Currency Converter</h3>
+      <label>INR: <input type="number" id="inr"></label>
+      <button onclick="convertCurrency()">Convert to USD</button>
+      <p id="currencyResult"></p>
+    </div>
+  </section>
+
+  <!-- Login Box -->
+  <section id="login" class="login">
+    <h2>Login</h2>
+    <form>
+      <label>Username: <input type="text" required></label>
+      <label>Password: <input type="password" required></label>
+      <input type="submit" value="Login">
+    </form>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
